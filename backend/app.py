@@ -5,8 +5,10 @@ import string
 import threading
 
 from flask import Flask, jsonify, request, send_from_directory
-from game import create_game, make_move
-
+try:
+    from .game import create_game, make_move
+    except ImportError:
+    from game import create_game, make_move
 FRONTEND_DIR = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "frontend")
 )
