@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sequence | The Royal Edition</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-rule"></div>
+        <p class="edition-label">THE CLASSIC STRATEGY GAME</p>
+        <h1>SEQUENCE</h1>
+        <p class="header-subtitle">
+            A game of cards, strategy and five in a row.
+        </p>
+        <div class="header-rule"></div>
+    </header>
+
+    <main>
+
+        <!-- ONLINE LOBBY -->
+        <section id="lobby" class="lobby">
+
+            <p class="round-label">THE PRIVATE MATCH</p>
+            <h2>Choose your game.</h2>
+            <p class="lobby-description">
+                Create a room for a friend or join an existing match.
+            </p>
+
+            <div class="lobby-actions">
+
+                <div class="lobby-card">
+                    <h3>Create a Room</h3>
+                    <p>Start a new match and invite your opponent.</p>
+                    <button id="create-room">CREATE ROOM</button>
+                </div>
+
+                <div class="lobby-divider"></div>
+
+                <div class="lobby-card">
+                    <h3>Join a Room</h3>
+                    <p>Enter the six-character code shared by your opponent.</p>
+                    <input
+                        id="room-code-input"
+                        type="text"
+                        maxlength="6"
+                        placeholder="ENTER ROOM CODE"
+                        autocomplete="off"
+                    >
+                    <button id="join-room">JOIN ROOM</button>
+                </div>
+
+            </div>
+
+            <p id="lobby-message" class="lobby-message"></p>
+
+        </section>
+
+        <!-- GAME AREA -->
+        <section id="game-area" style="display: none;">
+
+            <section class="game-controls">
+
+                <div class="round-label">THE MATCH</div>
+
+                <h2 id="turn">Waiting for opponent...</h2>
+
+                <div class="room-invitation">
+                   <p id="room-display"></p>
+                    <button id="copy-room-code">COPY CODE</button>
+                </div>
+
+                <p id="opponent-status">Waiting for Player 2...</p>
+
+                <button id="leave-room">
+                    LEAVE ROOM
+                </button>
+
+            </section>
+
+            <section class="game-layout">
+
+                <aside class="player-panel player-one" id="player1-panel">
+
+                    <div class="panel-heading">
+                        <span class="player-number">01</span>
+                        <div>
+                            <h2>Player One</h2>
+                            <p>Midnight Navy</p>
+                        </div>
+                    </div>
+
+                    <div class="player-divider"></div>
+
+                    <div id="player1-hand" class="hand"></div>
+
+                </aside>
+
+                <section class="board-section">
+
+                    <div class="board-heading">
+                        <div>
+                            <p class="board-overline">THE PLAYING FIELD</p>
+                            <h2>The Board</h2>
+                        </div>
+
+                        <span class="board-index">10 × 10</span>
+                    </div>
+
+                    <div class="board-frame">
+                        <div id="board"></div>
+                    </div>
+
+                    <div class="board-legend">
+
+                        <div class="legend-item">
+                            <span class="legend-dot navy-dot"></span>
+                            Player One
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-dot ivory-dot"></span>
+                            Player Two
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-free">✦</span>
+                            Free Corner
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <aside class="player-panel player-two" id="player2-panel">
+
+                    <div class="panel-heading">
+                        <span class="player-number">02</span>
+                        <div>
+                            <h2>Player Two</h2>
+                            <p>Antique Ivory</p>
+                        </div>
+                    </div>
+
+                    <div class="player-divider"></div>
+
+                    <div id="player2-hand" class="hand"></div>
+
+                </aside>
+
+            </section>
+
+            <section class="instructions">
+
+                <div class="instructions-heading">
+                    <p class="board-overline">THE RULES OF PLAY</p>
+                    <h2>How to Play</h2>
+                </div>
+
+                <div class="instruction-grid">
+
+                    <div class="instruction-item">
+                        <span>01</span>
+                        <p>Select a card from your hand.</p>
+                    </div>
+
+                    <div class="instruction-item">
+                        <span>02</span>
+                        <p>Find the matching card on the board.</p>
+                    </div>
+
+                    <div class="instruction-item">
+                        <span>03</span>
+                        <p>Place your chip on the matching position.</p>
+                    </div>
+
+                    <div class="instruction-item">
+                        <span>04</span>
+                        <p>Connect five chips in a row to make a Sequence.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-rule"></div>
+        <p>SEQUENCE · THE ROYAL EDITION</p>
+        <p class="footer-small">STRATEGY · PATIENCE · PRECISION</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
